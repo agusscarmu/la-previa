@@ -93,27 +93,30 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .carta::after { content: ""; position: absolute; right: 40px; bottom: -19px; width: 34px; height: 20px; background: var(--papel); clip-path: polygon(0 0, 100% 0, 78% 100%); }
 .carta-categoria, .carta-regla { font-size: 15px; font-weight: 600; opacity: 0.75; }
 .carta-nombre { font: 800 calc(var(--tam) * var(--u))/1 var(--titulo); letter-spacing: -0.01em; overflow-wrap: anywhere; text-wrap: balance; }
-.prohibidas { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.prohibidas li { font: 700 25px/1.2 var(--titulo); }
-.prohibidas li::before { content: "✕"; margin-right: 6px; color: var(--rojo); font: 700 18px/1 var(--texto); }
+.prohibida { padding-top: 12px; border-top: 3px solid var(--rojo); font-weight: 600; font-size: 15px; }
+.prohibida-palabra { color: var(--rojo); font: 800 34px/1.05 var(--titulo); overflow-wrap: anywhere; }
 
-.acciones { flex: none; display: grid; grid-template-columns: 2fr 3fr; gap: 18px 12px; }
-.boton-falta { background: rgb(0 0 0 / 0.22); color: inherit; }
-.boton-adivino { grid-column: 1 / -1; min-height: 92px; background: var(--tinta); color: var(--papel); font-size: 34px; }
+.acciones { flex: none; display: grid; gap: 20px; }
+.boton-erro { background: rgb(0 0 0 / 0.22); color: inherit; }
+.boton-adivino { min-height: 92px; background: var(--tinta); color: var(--papel); font-size: 34px; }
 
 /* Celulares chicos: la carta necesita el alto más que los botones. */
 @media (max-height: 640px) {
+  .medio { gap: 8px; padding: 8px 0; }
+  .regla { font-size: 17px; }
+  .control { padding-top: 10px; font-size: 15px; }
+  .quedan { margin: 8px 0; }
   .jugada { gap: 10px; }
   .carta { padding: 14px 18px; gap: 6px; }
   .carta-categoria { font-size: 13px; }
-  .prohibidas { gap: 0 16px; }
-  .prohibidas li { font-size: 21px; }
+  .prohibida { padding-top: 8px; font-size: 13px; }
+  .prohibida-palabra { font-size: 26px; }
   .boton-adivino { min-height: 76px; font-size: 30px; }
 }
 
 @media (max-height: 520px) {
   .carta { --u: min(0.8vw, 3.8px); }
-  .prohibidas li { font-size: 18px; }
+  .prohibida-palabra { font-size: 20px; }
   .acciones { gap: 12px; }
   .acciones .boton { min-height: 48px; }
   .acciones .boton-adivino { min-height: 60px; }
@@ -156,9 +159,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .cartel-empate { --equipo: var(--papel); --sobre: var(--tinta); }
 
 /* Cartas propias */
-.formulario, .formulario fieldset, .formulario label, .compartir, .pegar { display: grid; gap: 10px; }
+.formulario, .formulario label, .compartir, .pegar { display: grid; gap: 10px; }
 .formulario { margin: 24px 0; }
-.formulario legend { padding: 0; margin-bottom: 10px; }
 .formulario input, .pegar textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid var(--noche-3); border-radius: 12px; background: var(--noche-2); }
 .pegar textarea { resize: vertical; }
 .formulario input::placeholder, .pegar textarea::placeholder { color: var(--tenue); }

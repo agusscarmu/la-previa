@@ -8,7 +8,7 @@ import { almacenFalso } from './ayuda.js';
 const config = {
   segundos: 45,
   equipos: [{ nombre: 'Rojo', color: 'rojo' }, { nombre: 'Azul', color: 'azul' }],
-  cartas: Array.from({ length: 5 }, (_, i) => ({ id: `c${i}`, nombre: `C${i}`, categoria: 'x', prohibidas: [] })),
+  cartas: Array.from({ length: 5 }, (_, i) => ({ id: `c${i}`, nombre: `C${i}`, categoria: 'x', prohibida: '' })),
 };
 
 function armar(almacen = almacenFalso()) {
@@ -61,10 +61,10 @@ test('sin latido usa la última acción', () => {
 });
 
 test('una partida de otra versión o con forma rara se descarta', () => {
-  for (const basura of [{ version: 999, fase: 'jugando' }, { version: 1 }, 'hola', 3, [],
-    { version: 1, cartas: [], puntos: [], equipos: [], fase: 'jugando' },
-    { version: 1, cartas: [], puntos: [], equipos: [], fase: 'revision' },
-    { version: 1, cartas: [], puntos: [], equipos: [], fase: 'otra' }]) {
+  for (const basura of [{ version: 999, fase: 'jugando' }, { version: 1, cartas: [], puntos: [], equipos: [], pendientes: [], fase: 'preparado' }, { version: 2 }, 'hola', 3, [],
+    { version: 2, cartas: [], puntos: [], equipos: [], fase: 'jugando' },
+    { version: 2, cartas: [], puntos: [], equipos: [], fase: 'revision' },
+    { version: 2, cartas: [], puntos: [], equipos: [], fase: 'otra' }]) {
     const { c } = armar(almacenFalso({ 'previa:soplon:partida': JSON.stringify(basura) }));
     assert.equal(c.estado(), null);
   }

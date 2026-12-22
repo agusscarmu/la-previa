@@ -1,7 +1,9 @@
 import { html, useEffect, useState } from '../../../vendor/preact-htm.js';
+import { prepararSonido } from '../../../compartido/dispositivo.js';
 import { cartaPorId } from '../reglas.js';
 
-const DETALLE = { falta: 'Falta', paso: 'Pasada', enJuego: 'Estaba en juego', adivinada: 'No vale' };
+const DETALLE = { erro: 'Erraron', enJuego: 'Estaba en juego', adivinada: 'No vale' };
+const CARTEL = { tiempo: '¡Tiempo!', error: '¡Erraron!', cartas: '¡No quedan cartas!' };
 const MS_CARTEL = 1100;
 
 export function Revision({ control, estado }) {
@@ -19,7 +21,7 @@ export function Revision({ control, estado }) {
   if (cartel) {
     return html`
       <div class=${`cartel color-${equipo.color}`} role="alert">
-        <p>${motivo === 'tiempo' ? '¡Tiempo!' : '¡No quedan cartas!'}</p>
+        <p>${CARTEL[motivo]}</p>
       </div>`;
   }
   return html`
@@ -39,6 +41,10 @@ export function Revision({ control, estado }) {
               </button>
             </li>`)}
         </ul>
+        ${motivo === 'error' && html`
+          <button type="button" class="boton-texto" onClick=${() => { prepararSonido(); control.despachar('DESHACER'); }}>
+            Lo toqué sin querer: seguir el turno
+          </button>`}
         <div class="pie">
           <p class="suma">${equipo.nombre} suma <strong class="numero">${suma}</strong></p>
           <button type="button" class="boton" onClick=${() => control.despachar('CONFIRMAR')}>Confirmar</button>

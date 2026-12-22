@@ -15,8 +15,7 @@ export function prepararSonido() {
 const SONIDOS = {
   cuenta: { onda: 'sine', volumen: 0.25, notas: [[660, 0, 0.09]] },
   bien: { onda: 'triangle', volumen: 0.35, notas: [[660, 0, 0.08], [990, 0.08, 0.14]] },
-  paso: { onda: 'sine', volumen: 0.25, notas: [[330, 0, 0.1]] },
-  falta: { onda: 'square', volumen: 0.12, notas: [[160, 0, 0.28]] },
+  error: { onda: 'square', volumen: 0.2, notas: [[196, 0, 0.2], [147, 0.22, 0.45]] },
   fin: { onda: 'square', volumen: 0.2, notas: [[523, 0, 0.18], [392, 0.2, 0.18], [262, 0.4, 0.5]] },
 };
 

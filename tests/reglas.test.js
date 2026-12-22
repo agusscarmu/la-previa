@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { crearPartida, aplicar, cartaActual, puedePasar, totales, ganadores, RONDAS } from '../juegos/soplon/reglas.js';
+import { crearPartida, aplicar, cartaActual, totales, ganadores, RONDAS } from '../juegos/soplon/reglas.js';
 import { generador, mezclar } from '../compartido/azar.js';
 
 const cartas = (n) => Array.from({ length: n }, (_, i) => ({
-  id: `c${i}`, nombre: `Carta ${i}`, categoria: 'x', prohibidas: [],
+  id: `c${i}`, nombre: `Carta ${i}`, categoria: 'x', prohibida: '',
 }));
 const EQUIPOS = [{ nombre: 'Rojo', color: 'rojo' }, { nombre: 'Azul', color: 'azul' }];
 const nueva = (n = 4, extra = {}) => crearPartida({ equipos: EQUIPOS, segundos: 45, cartas: cartas(n), semilla: 7, ...extra });
@@ -33,8 +33,8 @@ test('empieza con todas las cartas pendientes y equipo elegido por la semilla', 
   assert.deepEqual(nueva(6), nueva(6));
 });
 
-test('hay tres rondas y solo la mímica oculta las prohibidas', () => {
-  assert.deepEqual(RONDAS.map((r) => r.conProhibidas), [true, true, false]);
+test('hay tres rondas y solo la mímica oculta la prohibida', () => {
+  assert.deepEqual(RONDAS.map((r) => r.conProhibida), [true, true, false]);
 });
 
 test('LISTO da 3 s de cuenta y después los segundos elegidos', () => {
@@ -64,53 +64,6 @@ test('adivinar suma al confirmar y saca la carta de la ronda', () => {
   assert.equal(j.e.fase, 'preparado');
 });
 
-test('la pasada reaparece al agotarse la cola, nunca enseguida', () => {
-  const j = jugando(3);
-  const primera = cartaActual(j.e).id;
-  j.hacer('PASO');
-  assert.notEqual(cartaActual(j.e).id, primera);
-  j.hacer('ADIVINO');
-  assert.notEqual(cartaActual(j.e).id, primera);
-  j.hacer('ADIVINO');
-  assert.equal(cartaActual(j.e).id, primera);
-  assert.equal(puedePasar(j.e), false);
-  const antes = j.e;
-  assert.equal(j.hacer('PASO'), antes);
-});
-
-test('pasar la última de la cola trae las pasadas antes que ella', () => {
-  const j = jugando(2);
-  const [a, b] = j.e.turno.cola;
-  j.hacer('PASO');
-  assert.equal(cartaActual(j.e).id, b);
-  j.hacer('PASO');
-  assert.equal(cartaActual(j.e).id, a);
-  j.hacer('PASO');
-  assert.equal(cartaActual(j.e).id, b);
-});
-
-test('la falta no reaparece en el turno y después vuelve al mazo', () => {
-  const j = jugando(3);
-  const id = cartaActual(j.e).id;
-  j.hacer('FALTA');
-  j.hacer('ADIVINO');
-  j.hacer('ADIVINO');
-  assert.equal(j.e.fase, 'revision');
-  assert.equal(j.e.turno.motivo, 'cartas');
-  j.hacer('CONFIRMAR');
-  assert.deepEqual(j.e.pendientes, [id]);
-  assert.equal(j.e.ronda, 1);
-});
-
-test('si solo quedan faltas el turno termina', () => {
-  const j = jugando(2);
-  j.hacer('FALTA'); j.hacer('FALTA');
-  assert.equal(j.e.fase, 'revision');
-  j.hacer('CONFIRMAR');
-  assert.equal(j.e.pendientes.length, 2);
-  assert.deepEqual(totales(j.e), [0, 0]);
-});
-
 test('TIEMPO antes de hora no hace nada; después revisa con la carta en juego', () => {
   const j = jugando(4);
   const antes = j.e;
@@ -126,14 +79,64 @@ test('TIEMPO antes de hora no hace nada; después revisa con la carta en juego',
   assert.equal(j.hacer('TIEMPO'), cerrado);
 });
 
-test('una pasada que estaba en juego al final figura una sola vez, como en juego', () => {
-  const j = jugando(2);
-  const a = cartaActual(j.e).id;
-  j.hacer('PASO'); j.hacer('PASO');
-  assert.equal(cartaActual(j.e).id, a);
+test('no se puede pasar', () => {
+  const j = jugando(4);
+  const antes = j.e;
+  assert.equal(j.hacer('PASO'), antes);
+});
+
+test('errar termina el turno: valen las anteriores y la carta vuelve al mazo', () => {
+  const j = jugando(4);
+  const equipo = j.e.equipoActual;
+  const primera = cartaActual(j.e).id;
+  j.hacer('ADIVINO');
+  const errada = cartaActual(j.e).id;
+  j.hacer('ERRO');
+  assert.equal(j.e.fase, 'revision');
+  assert.equal(j.e.turno.motivo, 'error');
+  assert.deepEqual(j.e.turno.revision, [
+    { id: primera, resultado: 'adivinada', adivinada: true },
+    { id: errada, resultado: 'erro', adivinada: false },
+  ]);
+  j.hacer('CONFIRMAR');
+  assert.equal(totales(j.e)[equipo], 1);
+  assert.equal(j.e.equipoActual, 1 - equipo);
+  assert.equal(j.e.pendientes.length, 3);
+  assert.ok(j.e.pendientes.includes(errada));
+});
+
+test('si "Erró" fue sin querer, el turno sigue con la misma carta y el tiempo que quedaba', () => {
+  let e = aplicar(nueva(4), { tipo: 'LISTO', ahora: 0 });
+  e = aplicar(e, { tipo: 'ADIVINO', carta: cartaActual(e).id, ahora: 5000 });
+  const carta = cartaActual(e).id;
+  e = aplicar(e, { tipo: 'ERRO', carta, ahora: 13_000 });
+  e = aplicar(e, { tipo: 'DESHACER', ahora: 20_000 });
+  assert.equal(e.fase, 'jugando');
+  assert.equal(cartaActual(e).id, carta);
+  assert.deepEqual([e.turno.empieza, e.turno.termina], [23_000, 58_000]);
+  assert.equal(e.turno.adivinadas.length, 1);
+});
+
+test('no se puede retomar un turno que terminó por tiempo', () => {
+  const j = jugando(4);
   j.pasar(60_000); j.hacer('TIEMPO');
-  assert.deepEqual(j.e.turno.revision.map((r) => r.resultado), ['paso', 'enJuego']);
-  assert.equal(j.e.turno.revision.at(-1).id, a);
+  const antes = j.e;
+  assert.equal(j.hacer('DESHACER'), antes);
+});
+
+test('CORREGIR alterna en los dos sentidos y cambia los puntos', () => {
+  const j = jugando(4);
+  const equipo = j.e.equipoActual;
+  j.hacer('ADIVINO');
+  j.pasar(60_000); j.hacer('TIEMPO');
+  const [adivinada, enJuego] = j.e.turno.revision.map((r) => r.id);
+  j.hacer('CORREGIR', { carta: adivinada });
+  j.hacer('CORREGIR', { carta: enJuego });
+  assert.deepEqual(j.e.turno.revision.map((r) => r.adivinada), [false, true]);
+  j.hacer('CORREGIR', { carta: adivinada });
+  j.hacer('CONFIRMAR');
+  assert.equal(totales(j.e)[equipo], 2);
+  assert.equal(j.e.pendientes.length, 2);
 });
 
 test('un toque de carta con el tiempo vencido cierra el turno sin sumar', () => {
@@ -182,22 +185,6 @@ test('pausar con el tiempo vencido cierra el turno', () => {
   assert.equal(e.fase, 'revision');
 });
 
-test('CORREGIR alterna en los dos sentidos y cambia los puntos', () => {
-  const j = jugando(4);
-  const equipo = j.e.equipoActual;
-  j.hacer('ADIVINO'); j.hacer('PASO');
-  j.pasar(60_000); j.hacer('TIEMPO');
-  const [adivinada, pasada] = j.e.turno.revision.map((r) => r.id);
-  j.hacer('CORREGIR', { carta: adivinada });
-  j.hacer('CORREGIR', { carta: pasada });
-  assert.deepEqual(j.e.turno.revision.map((r) => r.adivinada), [false, true, false]);
-  j.hacer('CORREGIR', { carta: adivinada });
-  assert.equal(j.e.turno.revision[0].adivinada, true);
-  j.hacer('CONFIRMAR');
-  assert.equal(totales(j.e)[equipo], 2);
-  assert.equal(j.e.pendientes.length, 2);
-});
-
 test('al vaciarse el mazo pasa de ronda, con todas las cartas y el equipo siguiente', () => {
   const j = jugando(2);
   const equipo = j.e.equipoActual;
@@ -216,15 +203,17 @@ test('al vaciarse el mazo pasa de ronda, con todas las cartas y el equipo siguie
 function partidaCompleta(quien) {
   let e = nueva(2);
   let ahora = 0;
-  while (e.fase !== 'fin') {
+  for (let pasos = 0; e.fase !== 'fin'; pasos++) {
+    assert.ok(pasos < 100, 'la partida no termina');
     ahora += 1000;
     if (e.fase === 'entreRondas') { e = aplicar(e, { tipo: 'SEGUIR' }); continue; }
     e = aplicar(e, { tipo: 'LISTO', ahora });
     ahora += 4000;
     const suma = quien(e.ronda) === e.equipoActual;
-    while (e.fase === 'jugando') {
+    for (let toques = 0; e.fase === 'jugando'; toques++) {
+      assert.ok(toques < 100, 'el turno no termina');
       ahora += 1000;
-      e = aplicar(e, { tipo: suma ? 'ADIVINO' : 'FALTA', carta: cartaActual(e).id, ahora });
+      e = aplicar(e, { tipo: suma ? 'ADIVINO' : 'ERRO', carta: cartaActual(e).id, ahora });
     }
     e = aplicar(e, { tipo: 'CONFIRMAR', semilla: ahora });
   }
@@ -259,10 +248,11 @@ test('200 partidas al azar siempre terminan y cada ronda suma todas las cartas',
       else if (e.fase === 'entreRondas') e = aplicar(e, { tipo: 'SEGUIR' });
       else if (e.fase === 'revision') {
         if (r < 0.2) e = aplicar(e, { tipo: 'CORREGIR', carta: e.turno.revision[0].id });
+        else if (r < 0.3) e = aplicar(e, { tipo: 'DESHACER', ahora });
         else e = aplicar(e, { tipo: 'CONFIRMAR', semilla: ahora });
       } else if (e.turno.pausado) e = aplicar(e, { tipo: 'REANUDAR', ahora });
       else {
-        const tipo = r < 0.5 ? 'ADIVINO' : r < 0.75 ? 'PASO' : r < 0.85 ? 'FALTA' : r < 0.9 ? 'PAUSA' : 'TIEMPO';
+        const tipo = r < 0.7 ? 'ADIVINO' : r < 0.85 ? 'ERRO' : r < 0.92 ? 'PAUSA' : 'TIEMPO';
         e = aplicar(e, { tipo, carta: cartaActual(e).id, ahora });
       }
       if (e.fase === 'jugando') assert.ok(cartaActual(e));

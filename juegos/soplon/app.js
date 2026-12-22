@@ -22,7 +22,7 @@ let faseAnterior = control.estado()?.fase;
 control.alCambiar(() => {
   const fase = control.estado()?.fase;
   if (faseAnterior === 'jugando' && fase === 'revision') {
-    sonar('fin');
+    sonar(control.estado().turno.motivo === 'error' ? 'error' : 'fin');
     vibrar([300, 120, 500]);
   }
   faseAnterior = fase;

@@ -1,7 +1,7 @@
 import { html, useEffect, useState } from '../../../vendor/preact-htm.js';
 import { prepararSonido, sonar } from '../../../compartido/dispositivo.js';
 import { CATEGORIAS } from '../cartas.js';
-import { RONDAS, cartaActual, puedePasar } from '../reglas.js';
+import { RONDAS, cartaActual } from '../reglas.js';
 
 export function PasarCelular({ control, estado, salir }) {
   const equipo = estado.equipos[estado.equipoActual];
@@ -18,6 +18,7 @@ export function PasarCelular({ control, estado, salir }) {
           <p class="pasar">Pasale el celu a alguien de</p>
           <h1 class="nombre-equipo" style=${`--tam:${tamano(equipo.nombre)}`}>${equipo.nombre}</h1>
           <p class="regla">${ronda.regla}</p>
+          <p class="regla"><strong>No se puede pasar. Si erran, se termina el turno.</strong></p>
           <p class="control">
             Controla alguien de <strong>${sigue.nombre}</strong>, mirando la pantalla. Que sea quien da pistas después: así no adivina cartas que ya vio.
           </p>
@@ -87,12 +88,12 @@ function Jugada({ control, estado, ahora }) {
   const { turno } = estado;
   const segundos = Math.max(0, Math.ceil((turno.termina - ahora) / 1000));
   const porcentaje = Math.max(0, Math.min(100, ((turno.termina - ahora) / (estado.segundos * 1000)) * 100));
-  const conProhibidas = RONDAS[estado.ronda - 1].conProhibidas && carta.prohibidas.length > 0;
-  const adivinadas = Object.values(turno.resultados).filter((r) => r === 'adivinada').length;
+  const { conProhibida } = RONDAS[estado.ronda - 1];
+  const adivinadas = turno.adivinadas.length;
   const categoria = CATEGORIAS.find((c) => c.id === carta.categoria)?.nombre ?? 'Nuestras';
 
-  const tocar = (tipo, sonido) => () => {
-    if (control.despachar(tipo, { carta: carta.id }) && control.estado().fase === 'jugando') sonar(sonido);
+  const tocar = (tipo) => () => {
+    if (control.despachar(tipo, { carta: carta.id }) && control.estado().fase === 'jugando') sonar('bien');
   };
 
   return html`
@@ -109,15 +110,14 @@ function Jugada({ control, estado, ahora }) {
       <article class="carta" key=${carta.id}>
         <p class="carta-categoria">${categoria}</p>
         <h1 class="carta-nombre" style=${`--tam:${tamano(carta.nombre)}`}>${carta.nombre}</h1>
-        ${conProhibidas
-          ? html`<ul class="prohibidas" aria-label="Palabras prohibidas">${carta.prohibidas.map((p) => html`<li key=${p}>${p}</li>`)}</ul>`
-          : html`<p class="carta-regla">${RONDAS[estado.ronda - 1].conProhibidas ? 'Sin palabras prohibidas' : 'Solo gestos'}</p>`}
+        ${conProhibida && carta.prohibida
+          ? html`<div class="prohibida"><p>No digas</p><p class="prohibida-palabra">${carta.prohibida}</p></div>`
+          : html`<p class="carta-regla">${conProhibida ? 'Sin palabra prohibida' : 'Solo gestos'}</p>`}
       </article>
 
       <div class="acciones">
-        <button type="button" class="boton boton-falta" onClick=${tocar('FALTA', 'falta')}>Falta</button>
-        <button type="button" class="boton boton-segundo" disabled=${!puedePasar(estado)} onClick=${tocar('PASO', 'paso')}>Paso</button>
-        <button type="button" class="boton boton-adivino" onClick=${tocar('ADIVINO', 'bien')}>Adivinó</button>
+        <button type="button" class="boton boton-erro" onClick=${tocar('ERRO')}>Erró</button>
+        <button type="button" class="boton boton-adivino" onClick=${tocar('ADIVINO')}>Adivinó</button>
       </div>
       <p class="girar titulo">Poné el celu parado</p>
     </div>`;

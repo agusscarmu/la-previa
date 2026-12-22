@@ -47,7 +47,8 @@ export function leerPropias(guardadas) {
   const buenas = [];
   for (const c of Array.isArray(guardadas) ? guardadas : []) {
     if (typeof c?.id !== 'string' || buenas.some((b) => b.id === c.id)) continue;
-    const { carta } = crearPropia({ nombre: c.nombre, prohibidas: Array.isArray(c.prohibidas) ? c.prohibidas : [] }, buenas, c.id);
+    // Las primeras versiones guardaban hasta tres prohibidas por carta.
+    const { carta } = crearPropia({ nombre: c.nombre, prohibida: c.prohibida ?? c.prohibidas?.[0] }, buenas, c.id);
     if (carta) buenas.push(carta);
   }
   return buenas;

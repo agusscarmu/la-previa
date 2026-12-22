@@ -2,25 +2,25 @@
 // La hora (`ahora`) y la `semilla` para mezclar llegan en cada acción.
 import { generador, mezclar } from '../../compartido/azar.js';
 
-export const VERSION = 1;
+export const VERSION = 2;
 export const MS_CUENTA = 3000;
 export const MS_ENTRE_TOQUES = 400;
 
 export const RONDAS = [
   {
     nombre: 'Hablá',
-    regla: 'Decí lo que quieras, menos el nombre, sus partes, traducciones o las palabras prohibidas.',
-    conProhibidas: true,
+    regla: 'Decí lo que quieras, menos el nombre, sus partes, traducciones o la palabra prohibida.',
+    conProhibida: true,
   },
   {
     nombre: 'Una palabra',
-    regla: 'Una sola palabra por carta. Tampoco valen el nombre ni las prohibidas.',
-    conProhibidas: true,
+    regla: 'Una sola palabra por carta. Tampoco valen el nombre ni la prohibida.',
+    conProhibida: true,
   },
   {
     nombre: 'Mímica',
     regla: 'Solo gestos. Sin hablar ni hacer sonidos.',
-    conProhibidas: false,
+    conProhibida: false,
   },
 ];
 
@@ -46,11 +46,6 @@ export function cartaActual(estado) {
   return estado.fase === 'jugando' ? cartaPorId(estado, estado.turno.cola[0]) : undefined;
 }
 
-export function puedePasar(estado) {
-  if (estado.fase !== 'jugando') return false;
-  return estado.turno.cola.length + estado.turno.pasadas.length > 1;
-}
-
 export const totales = (estado) => estado.puntos.map((p) => p.reduce((a, b) => a + b, 0));
 
 export function ganadores(estado) {
@@ -68,57 +63,61 @@ export function aplicar(estado, accion) {
 const ACCIONES = {
   preparado: { LISTO: listo },
   jugando: {
-    ADIVINO: (e, a) => tocarCarta(e, a, 'adivinada'),
-    PASO: (e, a) => (puedePasar(e) ? tocarCarta(e, a, 'paso') : e),
-    FALTA: (e, a) => tocarCarta(e, a, 'falta'),
+    ADIVINO: (e, a) => tocarCarta(e, a, adivinar),
+    ERRO: (e, a) => tocarCarta(e, a, errar),
     PAUSA: pausar,
     REANUDAR: reanudar,
     TIEMPO: (e, a) => (!e.turno.pausado && a.ahora >= e.turno.termina ? cerrarTurno(e, 'tiempo') : e),
   },
-  revision: { CORREGIR: corregir, CONFIRMAR: confirmar },
+  revision: { CORREGIR: corregir, CONFIRMAR: confirmar, DESHACER: deshacer },
   entreRondas: { SEGUIR: (e) => ({ ...e, fase: 'preparado' }) },
 };
 
 const conTurno = (estado, cambios) => ({ ...estado, turno: { ...estado.turno, ...cambios } });
 
-function listo(estado, { ahora }) {
+/** Pone el turno en marcha: cuenta regresiva y después `restante` ms de juego. */
+function correr(turno, ahora, restante) {
   const empieza = ahora + MS_CUENTA;
-  const restante = estado.segundos * 1000;
   return {
-    ...estado,
-    fase: 'jugando',
-    turno: {
-      cola: estado.pendientes,
-      pasadas: [],
-      vistas: [], // en el orden en que se resolvieron por primera vez
-      resultados: {},
-      empieza,
-      termina: empieza + restante,
-      restante,
-      pausado: false,
-      desde: empieza - MS_ENTRE_TOQUES, // última vez que cambió la carta
-    },
+    cola: turno.cola, // la primera es la que está en juego
+    adivinadas: turno.adivinadas,
+    empieza,
+    termina: empieza + restante,
+    restante,
+    pausado: false,
+    desde: empieza - MS_ENTRE_TOQUES, // última vez que cambió la carta
   };
 }
 
-function tocarCarta(estado, { carta, ahora }, resultado) {
+function listo(estado, { ahora }) {
+  const turno = correr({ cola: estado.pendientes, adivinadas: [] }, ahora, estado.segundos * 1000);
+  return { ...estado, fase: 'jugando', turno };
+}
+
+function tocarCarta(estado, accion, resolver) {
   const { turno } = estado;
+  const { carta, ahora } = accion;
   if (turno.pausado || ahora < turno.empieza) return estado;
   if (ahora >= turno.termina) return cerrarTurno(estado, 'tiempo');
   if (carta !== turno.cola[0] || ahora - turno.desde < MS_ENTRE_TOQUES) return estado;
+  return resolver(estado, accion);
+}
 
-  let cola = turno.cola.slice(1);
-  let pasadas = resultado === 'paso' ? [...turno.pasadas, carta] : turno.pasadas;
-  if (cola.length === 0) [cola, pasadas] = [pasadas, []];
-
-  const nuevo = conTurno(estado, {
-    cola,
-    pasadas,
-    vistas: turno.vistas.includes(carta) ? turno.vistas : [...turno.vistas, carta],
-    resultados: { ...turno.resultados, [carta]: resultado },
-    desde: ahora,
-  });
+function adivinar(estado, { carta, ahora }) {
+  const cola = estado.turno.cola.slice(1);
+  const nuevo = conTurno(estado, { cola, adivinadas: [...estado.turno.adivinadas, carta], desde: ahora });
   return cola.length === 0 ? cerrarTurno(nuevo, 'cartas') : nuevo;
+}
+
+/** No se puede pasar: errar termina el turno. Guarda lo que quedaba por si fue sin querer. */
+const errar = (estado, { ahora }) => (
+  cerrarTurno(conTurno(estado, { restante: estado.turno.termina - ahora }), 'error')
+);
+
+function deshacer(estado, { ahora }) {
+  const { turno } = estado;
+  if (turno.motivo !== 'error') return estado;
+  return { ...estado, fase: 'jugando', turno: correr(turno, ahora, turno.restante) };
 }
 
 function pausar(estado, { ahora }) {
@@ -126,28 +125,19 @@ function pausar(estado, { ahora }) {
   if (turno.pausado) return estado;
   if (ahora >= turno.termina) return cerrarTurno(estado, 'tiempo');
   // Durante la cuenta regresiva todavía no se gastó nada del turno.
-  const restante = turno.termina - Math.max(ahora, turno.empieza);
-  return conTurno(estado, { pausado: true, restante });
+  return conTurno(estado, { pausado: true, restante: turno.termina - Math.max(ahora, turno.empieza) });
 }
 
 function reanudar(estado, { ahora }) {
-  if (!estado.turno.pausado) return estado;
-  const empieza = ahora + MS_CUENTA;
-  return conTurno(estado, {
-    pausado: false,
-    empieza,
-    termina: empieza + estado.turno.restante,
-    desde: empieza - MS_ENTRE_TOQUES,
-  });
+  const { turno } = estado;
+  return turno.pausado ? { ...estado, turno: correr(turno, ahora, turno.restante) } : estado;
 }
 
+/** `motivo`: 'tiempo', 'error' o 'cartas' (no quedan más). */
 function cerrarTurno(estado, motivo) {
-  const { cola, vistas, resultados } = estado.turno;
-  const enJuego = cola[0];
-  const revision = vistas
-    .filter((id) => id !== enJuego)
-    .map((id) => ({ id, resultado: resultados[id], adivinada: resultados[id] === 'adivinada' }));
-  if (enJuego) revision.push({ id: enJuego, resultado: 'enJuego', adivinada: false });
+  const { cola, adivinadas } = estado.turno;
+  const revision = adivinadas.map((id) => ({ id, resultado: 'adivinada', adivinada: true }));
+  if (cola.length) revision.push({ id: cola[0], resultado: motivo === 'error' ? 'erro' : 'enJuego', adivinada: false });
   return { ...conTurno(estado, { motivo, revision }), fase: 'revision' };
 }
 

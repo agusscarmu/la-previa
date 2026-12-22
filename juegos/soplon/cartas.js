@@ -1,4 +1,4 @@
-// Mazo del sitio. Una carta por línea: nombre | tres palabras prohibidas.
+// Mazo del sitio. Una carta por línea: nombre | palabra prohibida.
 import { normalizar } from './propias.js';
 
 export const CATEGORIAS = [
@@ -11,214 +11,214 @@ export const CATEGORIAS = [
 
 const MAZO = {
   famosos: `
-    Lionel Messi | Rosario, Barcelona, diez
-    Diego Maradona | Nápoles, diez, mano
-    Dibu Martínez | arquero, penal, guantes
-    Manu Ginóbili | básquet, San Antonio, triple
-    Juan Martín del Potro | tenis, Tandil, torre
-    Susana Giménez | teléfono, diva, rubia
-    Mirtha Legrand | almuerzo, mesa, diva
-    Marcelo Tinelli | Showmatch, baile, Bolívar
-    Moria Casán | teatro, vedette, jurado
-    Ricardo Darín | actor, cine, Nueve reinas
-    Guillermo Francella | bigote, actor, El encargado
-    Charly García | piano, bigote, rock
-    Gustavo Cerati | Soda, guitarra, rock
-    Luis Alberto Spinetta | Flaco, Almendra, guitarra
-    Fito Páez | Rosario, piano, rulos
-    Mercedes Sosa | folklore, Tucumán, bombo
-    Carlos Gardel | tango, sombrero, cantor
-    Lali Espósito | cantante, actriz, pop
-    Tini Stoessel | Violetta, cantante, pop
-    Duki | trap, tatuajes, cantante
-    Bizarrap | sesión, gorra, lentes
-    Wos | rap, batalla, freestyle
-    Papa Francisco | Vaticano, iglesia, San Lorenzo
-    Jorge Luis Borges | escritor, laberinto, cuentos
-    Julio Cortázar | Rayuela, escritor, París
-    René Favaloro | corazón, bypass, médico
-    Shakira | caderas, Colombia, loba
-    Taylor Swift | cantante, gira, rubia
-    Lady Gaga | cantante, Poker Face, vestido
-    Bad Bunny | Puerto Rico, reguetón, conejo
-    Michael Jackson | Thriller, guante, pop
-    Freddie Mercury | Queen, bigote, cantante
-    Elvis Presley | rock, jopo, rey
-    Marilyn Monroe | actriz, rubia, vestido
-    Leonardo DiCaprio | Titanic, actor, Oscar
-    Albert Einstein | física, relatividad, genio
-    Frida Kahlo | México, pintora, cejas
-    Cleopatra | Egipto, reina, serpiente
-    Napoleón Bonaparte | Francia, emperador, Waterloo
-    Leonardo da Vinci | Mona Lisa, pintor, inventor
+    Lionel Messi | fútbol
+    Diego Maradona | mano
+    Dibu Martínez | arquero
+    Manu Ginóbili | básquet
+    Juan Martín del Potro | tenis
+    Susana Giménez | teléfono
+    Mirtha Legrand | almuerzo
+    Marcelo Tinelli | Showmatch
+    Moria Casán | vedette
+    Ricardo Darín | actor
+    Guillermo Francella | bigote
+    Charly García | bigote
+    Gustavo Cerati | Soda
+    Luis Alberto Spinetta | Flaco
+    Fito Páez | Rosario
+    Mercedes Sosa | folklore
+    Carlos Gardel | tango
+    Lali Espósito | cantante
+    Tini Stoessel | Violetta
+    Duki | trap
+    Bizarrap | sesión
+    Wos | freestyle
+    Papa Francisco | Vaticano
+    Jorge Luis Borges | escritor
+    Julio Cortázar | Rayuela
+    René Favaloro | corazón
+    Shakira | caderas
+    Taylor Swift | cantante
+    Lady Gaga | carne
+    Bad Bunny | reguetón
+    Michael Jackson | Thriller
+    Freddie Mercury | Queen
+    Elvis Presley | rock
+    Marilyn Monroe | rubia
+    Leonardo DiCaprio | Titanic
+    Albert Einstein | física
+    Frida Kahlo | cejas
+    Cleopatra | Egipto
+    Napoleón Bonaparte | Francia
+    Leonardo da Vinci | Gioconda
   `,
   personajes: `
-    Homero Simpson | dona, cerveza, amarillo
-    Harry Potter | mago, varita, lentes
-    Voldemort | mago, nariz, serpiente
-    Gandalf | mago, barba, anillo
-    Gollum | anillo, tesoro, hobbit
-    Jack Sparrow | pirata, barco, ron
-    Darth Vader | padre, casco, sable
-    Yoda | verde, maestro, orejas
-    Chewbacca | peludo, Han Solo, nave
-    Batman | murciélago, Robin, capa
-    El Guasón | payaso, Batman, risa
-    Superman | capa, kriptonita, volar
-    El Hombre Araña | Peter, Marvel, paredes
-    Hulk | verde, enojo, fuerza
-    Iron Man | armadura, Tony Stark, Marvel
-    La Mujer Maravilla | lazo, amazona, escudo
-    Mario Bros | plomero, hongo, Nintendo
-    Pikachu | Pokémon, amarillo, rayo
-    Goku | Kamehameha, saiyajin, esferas
-    Vegeta | príncipe, saiyajin, Goku
-    Sailor Moon | guerrera, colitas, animé
-    Shrek | ogro, pantano, burro
-    Elsa de Frozen | hielo, nieve, hermana
-    El Gato con Botas | espada, sombrero, Shrek
-    Nemo | pez, payaso, mar
-    Wally | rayas, buscar, anteojos
-    Barney | dinosaurio, violeta, canción
-    Bob Esponja | Patricio, mar, hamburguesa
-    La Pantera Rosa | detective, felino, música
-    Pinocho | nariz, mentira, madera
-    Cenicienta | zapato, calabaza, madrastra
-    Blancanieves | enanitos, manzana, espejo
-    Peter Pan | Garfio, volar, Nunca Jamás
-    Drácula | vampiro, sangre, colmillos
-    Frankenstein | monstruo, tornillos, doctor
-    Sherlock Holmes | detective, Watson, pipa
-    El Zorro | espada, máscara, caballo
-    El Chavo del 8 | barril, vecindad, Quico
-    El Chapulín Colorado | antenas, héroe, chipote
-    Mafalda | sopa, Quino, moño
+    Homero Simpson | amarillo
+    Harry Potter | mago
+    Voldemort | Harry
+    Gandalf | mago
+    Gollum | anillo
+    Jack Sparrow | pirata
+    Darth Vader | padre
+    Yoda | verde
+    Chewbacca | peludo
+    Batman | Robin
+    El Guasón | Batman
+    Superman | capa
+    El Hombre Araña | tela
+    Hulk | verde
+    Iron Man | armadura
+    La Mujer Maravilla | superheroína
+    Mario Bros | plomero
+    Pikachu | Pokémon
+    Goku | esferas
+    Vegeta | Goku
+    Sailor Moon | animé
+    Shrek | ogro
+    Elsa de Frozen | hielo
+    El Gato con Botas | Shrek
+    Nemo | pez
+    Wally | buscar
+    Barney | dinosaurio
+    Bob Esponja | Patricio
+    La Pantera Rosa | felino
+    Pinocho | nariz
+    Cenicienta | zapato
+    Blancanieves | enanitos
+    Peter Pan | Garfio
+    Drácula | vampiro
+    Frankenstein | monstruo
+    Sherlock Holmes | detective
+    El Zorro | espada
+    El Chavo del 8 | barril
+    El Chapulín Colorado | antenas
+    Mafalda | sopa
   `,
   pantalla: `
-    Titanic | barco, iceberg, DiCaprio
-    Relatos salvajes | avión, Szifron, casamiento
-    El secreto de sus ojos | Darín, Campanella, cancha
-    Nueve reinas | Darín, estampillas, estafa
-    Esperando la carroza | empanadas, velorio, abuela
-    Volver al futuro | DeLorean, tiempo, Marty
-    Matrix | pastilla, Neo, código
-    Jurassic Park | dinosaurios, isla, ADN
-    Tiburón | mar, aleta, Spielberg
-    Rocky | boxeo, escalera, Stallone
-    El Padrino | mafia, Corleone, oferta
-    Forrest Gump | correr, bombones, banco
-    Toy Story | Woody, vaquero, Andy
-    El Rey León | Simba, sabana, Disney
-    Mi pobre angelito | Navidad, ladrones, Kevin
-    Avatar | azul, Pandora, Cameron
-    Gladiador | Roma, espada, coliseo
-    Barbie | rosa, muñeca, Ken
-    El exorcista | demonio, cura, nena
-    Rápido y furioso | autos, familia, Toretto
-    Game of Thrones | dragones, trono, invierno
-    Friends | sillón, café, Rachel
-    Stranger Things | Once, luces, monstruo
-    La casa de papel | robo, máscara, Berlín
-    Los simuladores | Santos, estafa, Ravenna
-    Casados con hijos | Argento, Coqui, sillón
-    El Eternauta | nieve, máscara, Darín
-    Okupas | casa, Ricardo, amigos
-    Rebelde Way | colegio, uniforme, corbata
-    Chiquititas | orfanato, Cris Morena, nenas
-    Breaking Bad | profesor, Heisenberg, química
-    The Office | papel, Michael, jefe
-    El juego del calamar | Corea, luz roja, muñeca
-    South Park | Kenny, nieve, Cartman
-    De música ligera | Soda Stereo, Cerati, estadio
-    Muchachos | Mundial, hinchada, Qatar
-    Bohemian Rhapsody | Queen, ópera, mamá
-    La Macarena | baile, brazos, verano
-    Gangnam Style | Corea, caballo, baile
-    Despacito | Fonsi, verano, Daddy Yankee
+    Titanic | barco
+    Relatos salvajes | historias
+    El secreto de sus ojos | Darín
+    Nueve reinas | estafa
+    Esperando la carroza | empanadas
+    Volver al futuro | tiempo
+    Matrix | pastilla
+    Jurassic Park | dinosaurios
+    Tiburón | mar
+    Rocky | boxeo
+    El Padrino | mafia
+    Forrest Gump | correr
+    Toy Story | Woody
+    El Rey León | Simba
+    Mi pobre angelito | Navidad
+    Avatar | azul
+    Gladiador | Roma
+    Barbie | muñeca
+    El exorcista | demonio
+    Rápido y furioso | autos
+    Game of Thrones | dragones
+    Friends | Rachel
+    Stranger Things | Once
+    La casa de papel | robo
+    Los simuladores | Santos
+    Casados con hijos | Argento
+    El Eternauta | nieve
+    Okupas | casa
+    Rebelde Way | colegio
+    Chiquititas | orfanato
+    Breaking Bad | droga
+    The Office | papel
+    El juego del calamar | Corea
+    South Park | Kenny
+    De música ligera | Soda
+    Muchachos | Mundial
+    Bohemian Rhapsody | Queen
+    La Macarena | baile
+    Gangnam Style | caballo
+    Despacito | Fonsi
   `,
   lugares: `
-    La Bombonera | Boca, cancha, estadio
-    El Monumental | River, cancha, estadio
-    Cataratas del Iguazú | agua, Misiones, garganta
-    Glaciar Perito Moreno | hielo, Calafate, Patagonia
-    Bariloche | chocolate, egresados, nieve
-    Mar del Plata | playa, rambla, alfajores
-    Ushuaia | fin del mundo, faro, frío
-    Aconcagua | montaña, Mendoza, alto
-    Quebrada de Humahuaca | Jujuy, norte, cerro
-    Salinas Grandes | blanco, Jujuy, foto
-    Caminito | La Boca, colores, tango
-    Casa Rosada | presidente, balcón, Plaza de Mayo
-    Teatro Colón | ópera, ballet, orquesta
-    Avenida Corrientes | pizza, teatro, obelisco
-    El Tigre | delta, lancha, río
-    Luján | virgen, caminar, basílica
-    Villa Carlos Paz | Córdoba, teatro, cucú
-    Villa Gesell | playa, bosque, médanos
-    Punta del Este | Uruguay, dedos, playa
-    Florianópolis | Brasil, playa, caipirinha
-    Cancún | México, playa, todo incluido
-    Machu Picchu | Perú, incas, ruinas
-    Torre Eiffel | París, hierro, Francia
-    Coliseo romano | gladiador, Italia, leones
-    Torre de Pisa | inclinada, Italia, foto
-    Estatua de la Libertad | Nueva York, antorcha, corona
-    Las Vegas | casino, desierto, casamiento
-    Disney | Mickey, castillo, Orlando
-    Hollywood | cine, letras, estrellas
-    Pirámides de Egipto | faraón, momia, desierto
-    Muralla China | larga, soldados, Asia
-    Cristo Redentor | Río, Brasil, brazos
-    El Amazonas | selva, río, anaconda
-    Polo Norte | Papá Noel, frío, oso
-    La Luna | Armstrong, noche, cohete
-    Triángulo de las Bermudas | desaparecer, barco, avión
-    Aeropuerto de Ezeiza | avión, valija, vuelo
-    El kiosco de la esquina | golosinas, cigarrillos, alfajor
-    La sala de espera | médico, revista, turno
-    El baño químico | recital, olor, fila
+    La Bombonera | Boca
+    El Monumental | River
+    Cataratas del Iguazú | agua
+    Glaciar Perito Moreno | hielo
+    Bariloche | egresados
+    Mar del Plata | playa
+    Ushuaia | mundo
+    Aconcagua | montaña
+    Quebrada de Humahuaca | Jujuy
+    Salinas Grandes | blanco
+    Caminito | colores
+    Casa Rosada | presidente
+    Teatro Colón | ópera
+    Avenida Corrientes | obelisco
+    El Tigre | delta
+    Luján | virgen
+    Villa Carlos Paz | cucú
+    Villa Gesell | playa
+    Punta del Este | Uruguay
+    Florianópolis | Brasil
+    Cancún | México
+    Machu Picchu | Perú
+    Torre Eiffel | París
+    Coliseo romano | gladiador
+    Torre de Pisa | inclinada
+    Estatua de la Libertad | antorcha
+    Las Vegas | casino
+    Disney | Mickey
+    Hollywood | cine
+    Pirámides de Egipto | faraón
+    Muralla China | larga
+    Cristo Redentor | Brasil
+    El Amazonas | selva
+    Polo Norte | frío
+    La Luna | noche
+    Triángulo de las Bermudas | desaparecer
+    Aeropuerto de Ezeiza | avión
+    El kiosco de la esquina | golosinas
+    La sala de espera | médico
+    El baño químico | recital
   `,
   argento: `
-    Fernet con coca | Branca, Córdoba, trago
-    Mate | yerba, bombilla, agua
-    Asado | parrilla, carne, domingo
-    Choripán | cancha, chimichurri, parrilla
-    Dulce de leche | untar, marrón, alfajor
-    Alfajor | tapitas, chocolate, Havanna
-    Milanesa napolitana | jamón, queso, pan rallado
-    Empanadas | repulgue, horno, relleno
-    Medialunas | café, factura, desayuno
-    Locro | 25 de mayo, guiso, maíz
-    Fainá | pizza, garbanzo, porción
-    Chimichurri | salsa, ajo, choripán
-    Truco | cartas, mentir, envido
-    Hacer dedo | ruta, auto, viajar
-    Hacer la vaquita | plata, juntar, amigos
-    Quiniela | números, sueño, agencia
-    Sobremesa | charlar, comida, domingo
-    Siesta | dormir, tarde, provincia
-    Feriado puente | trabajar, lunes, viaje
-    Aguinaldo | plata, junio, sueldo
-    Dólar blue | cueva, billete, cotización
-    Colectivo | SUBE, parada, chofer
-    Tarjeta SUBE | colectivo, cargar, subte
-    Corte de luz | oscuridad, velas, verano
-    Piquete | calle, cortar, gomas
-    Guardapolvo blanco | escuela, maestra, botones
-    Viaje de egresados | Bariloche, campera, micro
-    Fiesta de quince | vals, vestido, cumpleaños
-    La previa | boliche, alcohol, amigos
-    El bajón | hambre, boliche, pancho
-    Tercer tiempo | rugby, cerveza, comida
-    Fútbol 5 | cancha, pelota, amigos
-    Superclásico | Boca, River, partido
-    Mundial de Qatar | Messi, copa, 2022
-    Gauchito Gil | rojo, ruta, promesa
-    Difunta Correa | botella, agua, San Juan
-    Martín Fierro | gaucho, Hernández, premio
-    Carpincho | Nordelta, roedor, pasto
-    Bidet | baño, agua, inodoro
-    Termo bajo el brazo | mate, uruguayo, agua caliente
+    Fernet con coca | Córdoba
+    Mate | yerba
+    Asado | carne
+    Choripán | parrilla
+    Dulce de leche | untar
+    Alfajor | Havanna
+    Milanesa napolitana | jamón
+    Empanadas | repulgue
+    Medialunas | factura
+    Locro | guiso
+    Fainá | pizza
+    Chimichurri | salsa
+    Truco | cartas
+    Hacer dedo | ruta
+    Hacer la vaquita | plata
+    Quiniela | números
+    Sobremesa | comida
+    Siesta | dormir
+    Feriado puente | lunes
+    Aguinaldo | sueldo
+    Dólar blue | cueva
+    Colectivo | bondi
+    Tarjeta SUBE | colectivo
+    Corte de luz | velas
+    Piquete | cortar
+    Guardapolvo blanco | escuela
+    Viaje de egresados | Bariloche
+    Fiesta de quince | vals
+    La previa | boliche
+    El bajón | hambre
+    Tercer tiempo | rugby
+    Fútbol 5 | cancha
+    Superclásico | Boca
+    Mundial de Qatar | Messi
+    Gauchito Gil | rojo
+    Difunta Correa | agua
+    Martín Fierro | gaucho
+    Carpincho | Nordelta
+    Bidet | baño
+    Termo bajo el brazo | uruguayo
   `,
 };
 
@@ -228,7 +228,7 @@ const idDe = (categoria, nombre) => `${categoria}-${normalizar(nombre).replace(/
 
 export const CARTAS = CATEGORIAS.flatMap(({ id: categoria }) => (
   MAZO[categoria].trim().split('\n').map((linea) => {
-    const [nombre, prohibidas] = linea.trim().split(' | ');
-    return { id: idDe(categoria, nombre), nombre, categoria, prohibidas: prohibidas.split(', ') };
+    const [nombre, prohibida] = linea.trim().split(' | ');
+    return { id: idDe(categoria, nombre), nombre, categoria, prohibida };
   })
 ));

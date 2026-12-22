@@ -1,17 +1,16 @@
 import { html, useRef, useState } from '../../../vendor/preact-htm.js';
 import { esIOS, estaInstalada } from '../../../compartido/sitio.js';
 import { crearGuardia } from '../../../compartido/toques.js';
-import { MAX_NOMBRE, MAX_PROHIBIDA, MAX_PROHIBIDAS, crearPropia, exportar, importar } from '../propias.js';
+import { MAX_NOMBRE, MAX_PROHIBIDA, crearPropia, exportar, importar } from '../propias.js';
 
 const ERRORES = {
   vacia: 'Falta el nombre.',
   larga: `El nombre puede tener hasta ${MAX_NOMBRE} letras.`,
   repetida: 'Esa carta ya está.',
-  prohibidaLarga: `Cada palabra prohibida puede tener hasta ${MAX_PROHIBIDA} letras.`,
-  muchasProhibidas: `Hasta ${MAX_PROHIBIDAS} palabras prohibidas.`,
+  prohibidaLarga: `La palabra prohibida puede tener hasta ${MAX_PROHIBIDA} letras.`,
 };
 const idNuevo = () => `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-const VACIA = { id: null, nombre: '', prohibidas: ['', '', ''] };
+const VACIA = { id: null, nombre: '', prohibida: '' };
 
 export function CartasPropias({ propias, cambiar, falla }) {
   const [borrador, setBorrador] = useState(VACIA);
@@ -33,7 +32,7 @@ export function CartasPropias({ propias, cambiar, falla }) {
     nombre.current.focus();
   };
   const editar = (c) => {
-    setBorrador({ ...c, prohibidas: [0, 1, 2].map((i) => c.prohibidas[i] ?? '') });
+    setBorrador(c);
     setError('');
     setPorBorrar(null);
     nombre.current.focus();
@@ -59,12 +58,11 @@ export function CartasPropias({ propias, cambiar, falla }) {
           <input ref=${nombre} type="text" maxlength=${MAX_NOMBRE} autocomplete="off" value=${borrador.nombre}
             onInput=${(ev) => setBorrador({ ...borrador, nombre: ev.currentTarget.value })} />
         </label>
-        <fieldset>
-          <legend>Palabras prohibidas (opcional)</legend>
-          ${borrador.prohibidas.map((p, i) => html`
-            <input key=${i} type="text" aria-label=${`Palabra prohibida ${i + 1}`} maxlength=${MAX_PROHIBIDA} autocomplete="off" value=${p}
-              onInput=${(ev) => { const valor = ev.currentTarget.value; setBorrador({ ...borrador, prohibidas: borrador.prohibidas.map((x, j) => (j === i ? valor : x)) }); }} />`)}
-        </fieldset>
+        <label>
+          <span>Palabra prohibida (opcional)</span>
+          <input type="text" maxlength=${MAX_PROHIBIDA} autocomplete="off" value=${borrador.prohibida}
+            onInput=${(ev) => setBorrador({ ...borrador, prohibida: ev.currentTarget.value })} />
+        </label>
         ${error && html`<p class="aviso" role="alert">${error}</p>`}
         <button type="submit" class="boton">${borrador.id ? 'Guardar cambios' : 'Agregar carta'}</button>
         ${borrador.id && html`<button type="button" class="boton-texto" onClick=${() => { setBorrador(VACIA); setError(''); }}>Cancelar</button>`}
@@ -77,7 +75,7 @@ export function CartasPropias({ propias, cambiar, falla }) {
             <li key=${c.id}>
               <button type="button" class="propia" onClick=${() => editar(c)}>
                 <strong>${c.nombre}</strong>
-                ${c.prohibidas.length > 0 && html`<span class="tenue">${c.prohibidas.join(', ')}</span>`}
+                ${c.prohibida && html`<span class="tenue">No digas: ${c.prohibida}</span>`}
               </button>
               <button type="button" class="boton-texto" aria-label=${`Borrar ${c.nombre}`} onClick=${() => borrar(c)}>
                 ${porBorrar === c.id ? '¿Seguro?' : 'Borrar'}
@@ -126,7 +124,7 @@ function Compartir({ propias, cambiar }) {
       <button type="button" class="boton boton-segundo" disabled=${propias.length === 0} onClick=${compartir}>Compartir cartas</button>
       <label class="pegar">
         <span>Pegar cartas</span>
-        <textarea rows="4" placeholder=${'Una por línea:\nTío Carlos: asado, River, bigote'} value=${texto}
+        <textarea rows="4" placeholder=${'Una por línea:\nTío Carlos: asado'} value=${texto}
           onInput=${(ev) => setTexto(ev.currentTarget.value)}></textarea>
       </label>
       <button type="button" class="boton boton-segundo" disabled=${!texto.trim()} onClick=${sumar}>Sumar cartas</button>

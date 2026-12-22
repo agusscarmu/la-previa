@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { armarMazo, revisarOpciones } from '../juegos/soplon/mazo.js';
 
 const lote = (categoria, n) => Array.from({ length: n }, (_, i) => ({
-  id: `${categoria}-${i}`, nombre: `${categoria} ${i}`, categoria, prohibidas: [],
+  id: `${categoria}-${i}`, nombre: `${categoria} ${i}`, categoria, prohibida: '',
 }));
 const sitio = [...lote('a', 40), ...lote('b', 40)];
 const base = { sitio, propias: [], usadas: [], categorias: ['a', 'b'], modoPropias: 'mezcladas', cantidad: 30, semilla: 1 };
@@ -81,8 +81,8 @@ test('sin cartas propias, "solo" y "mezcladas" equivalen a "no"', () => {
 });
 
 test('una propia igual a una del sitio no sale dos veces', () => {
-  const chico = [{ id: 'a-obelisco', nombre: 'El Obelisco', categoria: 'a', prohibidas: [] }, ...lote('a', 29)];
-  const propias = [{ id: 'p1', nombre: ' el  OBELISCO ', categoria: 'nuestras', prohibidas: [] }];
+  const chico = [{ id: 'a-obelisco', nombre: 'El Obelisco', categoria: 'a', prohibida: '' }, ...lote('a', 29)];
+  const propias = [{ id: 'p1', nombre: ' el  OBELISCO ', categoria: 'nuestras', prohibida: '' }];
   for (let semilla = 0; semilla < 20; semilla++) {
     const { cartas } = armarMazo({ ...base, sitio: chico, propias, categorias: ['a'], semilla });
     assert.equal(cartas.filter((c) => /obelisco/i.test(c.nombre)).length, 1);

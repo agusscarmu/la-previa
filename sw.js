@@ -1,6 +1,6 @@
 // Uso sin conexión: guarda todos los archivos del sitio y responde primero con ellos.
 // VERSION y ARCHIVOS los escribe `npm run version`; no editarlos a mano.
-const VERSION = 'e8cb26e7d18b';
+const VERSION = '4b18dac6c5b5';
 const ARCHIVOS = [
   './compartido/azar.js',
   './compartido/base.css',

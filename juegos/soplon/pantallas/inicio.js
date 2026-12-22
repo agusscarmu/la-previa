@@ -74,7 +74,7 @@ export function Inicio({ opciones, propias, cambiar, empezar, volver }) {
           ${volver && html`<button type="button" class="boton-texto" onClick=${volver}>Volver a la partida</button>`}
         </div>
         <h1 class="titulo marca">${INFO.nombre}</h1>
-        <p class="tenue">Uno da pistas, su equipo adivina. Tres rondas con las mismas cartas: hablando, con una sola palabra y con mímica.</p>
+        <p class="tenue">Uno da pistas, su equipo adivina. Tres rondas con las mismas cartas: hablando, con una sola palabra y con mímica. No se puede pasar y, si erran, se termina el turno.</p>
       </header>
 
       <${Equipos} equipos=${opciones.equipos} cambiar=${(equipos) => cambiar({ equipos })} />

@@ -21,14 +21,12 @@ test('ids y nombres únicos', () => {
   }
 });
 
-test('tres prohibidas distintas, cortas y que no repiten el nombre', () => {
+test('una sola palabra prohibida, que no repite el nombre', () => {
   for (const c of CARTAS) {
     assert.ok(c.nombre.length <= MAX_NOMBRE, c.nombre);
-    assert.equal(new Set(c.prohibidas.map(normalizar)).size, 3, c.nombre);
-    for (const p of c.prohibidas) {
-      assert.ok(p.length <= MAX_PROHIBIDA, p);
-      const comunes = palabras(p).filter((x) => palabras(c.nombre).some((y) => x.includes(y) || y.includes(x)));
-      assert.deepEqual(comunes, [], `${c.nombre}: ${p}`);
-    }
+    assert.match(c.prohibida, /^[\p{L}]+$/u, c.nombre);
+    assert.ok(c.prohibida.length <= MAX_PROHIBIDA, c.prohibida);
+    const comunes = palabras(c.prohibida).filter((x) => palabras(c.nombre).some((y) => x.includes(y) || y.includes(x)));
+    assert.deepEqual(comunes, [], `${c.nombre}: ${c.prohibida}`);
   }
 });

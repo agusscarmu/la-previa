@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-22. Estado: aprobado. Etapa 1 construida; etapa 2 (salas) pendiente.
 
+**Cambios de reglas pedidos por Agustín después de la primera versión:** una sola palabra prohibida por carta, no se puede pasar, y errar termina el turno.
+
 Lo marcado con **[P]** es propuesta de Claude, no algo que Agustín haya pedido o decidido. Se puede cambiar.
 
 ## Intención
@@ -80,22 +82,23 @@ Las mismas cartas se usan en las tres rondas, mezcladas de nuevo en cada una.
 
 | Ronda | Cómo se dan las pistas |
 |---|---|
-| 1. Hablá | Lo que quieras, sin decir ninguna parte del nombre, derivados, traducciones, ni las palabras prohibidas |
-| 2. Una palabra | Una sola palabra por carta, con las mismas prohibiciones |
+| 1. Hablá | Lo que quieras, sin decir ninguna parte del nombre, derivados, traducciones, ni la palabra prohibida |
+| 2. Una palabra | Una sola palabra por carta, con la misma prohibición |
 | 3. Mímica | Sin hablar ni hacer sonidos |
 
-Las palabras prohibidas se muestran en las rondas 1 y 2, no en la 3.
+La palabra prohibida se muestra en las rondas 1 y 2, no en la 3.
 
 ### Turno
 
-1. Pantalla "Pasale el celu a alguien de [equipo]", con la regla de la ronda en una línea y el botón "Estoy listo". También indica quién controla las prohibidas: alguien del equipo que sigue, mirando la pantalla por encima del hombro. **[P]** Conviene que esa persona sea la próxima en dar pistas: así, las cartas pasadas que vio no le dan ventaja a su equipo.
+1. Pantalla "Pasale el celu a alguien de [equipo]", con la regla de la ronda en una línea y el botón "Estoy listo". También indica quién controla: alguien del equipo que sigue, mirando la pantalla por encima del hombro. **[P]** Conviene que esa persona sea la próxima en dar pistas: así, la carta sin adivinar que vio no le da ventaja a su equipo.
 2. Cuenta regresiva de 3 segundos.
-3. Se muestra una carta y arranca el tiempo. Tres acciones:
-   - **Adivinó:** 1 punto. La carta sale del mazo de esta ronda.
-   - **Paso:** la carta queda apartada. Si se agota el mazo durante el turno, las pasadas vuelven a aparecer. El botón se deshabilita si no hay otra carta para mostrar.
-   - **Falta** (dijo algo prohibido): sin punto ni descuento. La carta queda fuera hasta el final del turno y después vuelve al mazo.
-4. El turno termina cuando se acaba el tiempo o cuando no queda ninguna carta para mostrar (todas adivinadas o en falta).
-5. Pantalla de revisión: lista de las cartas del turno, incluida la que estaba en juego, cada una con su resultado. Tocar una alterna entre "adivinada" y "no adivinada". Al confirmar se suman los puntos y las no adivinadas vuelven al mazo, que se mezcla.
+3. Se muestra una carta y arranca el tiempo. Dos acciones:
+   - **Adivinó:** 1 punto. La carta sale del mazo de esta ronda y aparece la siguiente.
+   - **Erró** (dijeron otra cosa, o la palabra prohibida): termina el turno. Las adivinadas hasta ahí valen y la carta vuelve al mazo.
+
+   No se puede pasar.
+4. El turno termina cuando se acaba el tiempo, cuando erran o cuando no quedan cartas.
+5. Pantalla de revisión: lista de las cartas del turno, incluida la última, cada una con su resultado. Tocar una alterna entre "adivinada" y "no adivinada". Si terminó por error, "Lo toqué sin querer" retoma el turno con la misma carta y el tiempo que quedaba. **[P]** Al confirmar se suman los puntos y las no adivinadas vuelven al mazo, que se mezcla.
 6. Pasa al siguiente equipo, siempre en el mismo orden.
 
 ### Fin de ronda y de partida
@@ -107,7 +110,7 @@ Las palabras prohibidas se muestran en las rondas 1 y 2, no en la 3.
 
 ## Cartas
 
-Cada carta tiene: identificador, nombre, categoría y hasta 3 palabras prohibidas.
+Cada carta tiene: identificador, nombre, categoría y una palabra prohibida.
 
 **Mazo del sitio [P]:** 200 cartas, escritas desde cero, 40 por categoría:
 
@@ -119,7 +122,7 @@ Cada carta tiene: identificador, nombre, categoría y hasta 3 palabras prohibida
 
 Criterios: que un grupo de argentinos de 20 a 35 años conozca la mayoría; que se pueda hacer con mímica; datos neutros sobre personas reales, sin burlas; sin cartas repetidas ni casi iguales. Agustín revisa el listado antes de publicar.
 
-**Cartas propias:** pantalla para agregar, editar y borrar. Solo el nombre es obligatorio (hasta 60 caracteres); las prohibidas son opcionales (hasta 30 cada una). Se guardan **solo en ese celular**. No van al repositorio, porque es público y ahí puede haber nombres de amigos o chistes internos.
+**Cartas propias:** pantalla para agregar, editar y borrar. Solo el nombre es obligatorio (hasta 60 caracteres); la prohibida es opcional (hasta 30). Se guardan **solo en ese celular**. No van al repositorio, porque es público y ahí puede haber nombres de amigos o chistes internos.
 
 **Copia de las cartas propias [P]:** Safari borra los datos de un sitio tras 7 días de uso del navegador sin entrar a él, y entre previas eso es normal. Por eso:
 
@@ -140,23 +143,24 @@ Para evitar repeticiones, el celular recuerda las cartas del sitio ya usadas y p
 │ │ reloj · 4+   │ │  │ Cartas  20 30 40 │  │      ROJO        │
 │ └──────────────┘ │  │ Tiempo  30 45 60 │  │                  │
 │                  │  │ Categorías  ...  │  │ No digas el nombre│
-│ Más juegos       │  │ Nuestras cartas  │  │ ni las prohibidas│
+│ Más juegos       │  │ Nuestras cartas  │  │ ni la prohibida  │
 │ pronto           │  │ [   Empezar    ] │  │ [ Estoy listo  ] │
 └──────────────────┘  └──────────────────┘  └──────────────────┘
 ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
 │ ⏸          0:32  │  │ ¿Está bien?      │  │ Fin de ronda 1   │
 │ BIEN ARGENTO     │  │                  │  │                  │
-│                  │  │ ✓ Fernet con coca│  │ Rojo         16  │
-│  FERNET CON COCA │  │ ✓ Obelisco       │  │ Azul         14  │
-│                  │  │ ✗ Truco  (falta) │  │                  │
-│ ✗ trago ✗ Branca │  │ ✗ Asado (en juego)│ │ Ahora: una sola  │
-│ ✗ Córdoba        │  │                  │  │ palabra          │
-│ [Falta]  [Paso]  │  │ Suma 2           │  │                  │
+│                  │  │ ✓ Obelisco       │  │ Rojo         16  │
+│  FERNET CON COCA │  │ ✓ Mate           │  │ Azul         14  │
+│                  │  │ ✗ Truco (erraron)│  │                  │
+│ No digas         │  │                  │  │ Ahora: una sola  │
+│ CÓRDOBA          │  │ Lo toqué sin     │  │ palabra          │
+│ [     Erró     ] │  │ querer: seguir   │  │                  │
+│                  │  │ Suma 2           │  │                  │
 │ [   ADIVINÓ    ] │  │ [  Confirmar   ] │  │ [   Seguir     ] │
 └──────────────────┘  └──────────────────┘  └──────────────────┘
 ```
 
-**Estética [P]:** fondo oscuro, letras grandes, un color por equipo que tiñe su turno. "Adivinó" es el botón más grande y queda al alcance del pulgar; "Falta" queda lejos para no tocarlo sin querer. Diseñado para celular en vertical; en pantallas grandes se centra en una columna. El color nunca es la única señal: siempre va con texto o ícono.
+**Estética [P]:** fondo oscuro, letras grandes, un color por equipo que tiñe su turno. "Adivinó" es el botón más grande y queda al alcance del pulgar; "Erró" va separado para no tocarlo sin querer. Diseñado para celular en vertical; en pantallas grandes se centra en una columna. El color nunca es la única señal: siempre va con texto o ícono.
 
 ## Comportamiento que no puede fallar
 
@@ -182,8 +186,8 @@ Para evitar repeticiones, el celular recuerda las cartas del sitio ya usadas y p
 
 | Quién | Ve | Puede |
 |---|---|---|
-| Quien da pistas | Carta, prohibidas, tiempo | Adivinó, Paso, Pausa |
-| Juez | Carta, prohibidas, tiempo | Falta |
+| Quien da pistas | Carta, prohibida, tiempo | Adivinó, Erró, Pausa |
+| Juez | Carta, prohibida, tiempo | Erró |
 | Los demás | Tiempo, puntaje, regla de la ronda | Nada |
 
 Al terminar el turno, quien dio las pistas ve la revisión completa, la corrige y la confirma. El juez la ve sin poder tocarla. Los demás ven solo las adivinadas y cuántas quedaron sin adivinar.
@@ -253,7 +257,7 @@ tests/
 
 ## Pruebas
 
-- **Reglas:** pruebas automáticas con el probador de Node (v22, ya instalado), sin dependencias. Cubren paso, falta, mazo agotado, última carta, corrección en la revisión, cambio de ronda, empate, doble toque y pausa.
+- **Reglas:** pruebas automáticas con el probador de Node (v22, ya instalado), sin dependencias. Cubren error, retomar el turno, mazo agotado, última carta, corrección en la revisión, cambio de ronda, empate, doble toque y pausa.
 - **Mazo:** prueba automática de cantidad, repetidas y largo de los textos.
 - **Pantallas:** partida completa en el navegador con tamaño de celular, incluyendo recarga en medio de un turno y uso sin conexión.
 - **Salas (etapa 2):** partida con al menos 4 pestañas en 2 equipos, con desconexión de quien da pistas. Las reglas de seguridad se prueban contra accesos no permitidos.

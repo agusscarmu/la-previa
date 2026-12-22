@@ -22,12 +22,12 @@ test('lo guardado que sirve se respeta y lo que no, se reemplaza', () => {
 });
 
 test('las propias rotas o repetidas se descartan sin perder el resto', () => {
-  const r = leerPropias([null, { id: 'a', nombre: 'Tío' }, { id: 'a', nombre: 'Otra' }, { id: 'b', nombre: 'tio' }, { id: 'c' }, { id: 'd', nombre: 'Jefa', prohibidas: ['x'] }]);
-  assert.deepEqual(r.map((c) => [c.id, c.nombre, c.prohibidas]), [['a', 'Tío', []], ['d', 'Jefa', ['x']]]);
+  const r = leerPropias([null, { id: 'a', nombre: 'Tío' }, { id: 'a', nombre: 'Otra' }, { id: 'b', nombre: 'tio' }, { id: 'c' }, { id: 'd', nombre: 'Jefa', prohibida: 'x' }]);
+  assert.deepEqual(r.map((c) => [c.id, c.nombre, c.prohibida]), [['a', 'Tío', ''], ['d', 'Jefa', 'x']]);
   assert.deepEqual(leerPropias('basura'), []);
 });
 
-const carta = (id, nombre) => ({ id, nombre, categoria: 'nuestras', prohibidas: [] });
+const carta = (id, nombre) => ({ id, nombre, categoria: 'nuestras', prohibida: '' });
 
 test('dos pestañas que agregan cartas propias no se pisan', () => {
   const guardado = crearGuardado(almacenFalso());
@@ -42,4 +42,9 @@ test('sin poder guardar, las propias siguen en memoria y se avisa', () => {
   const r = cambiarPropias(crearGuardado(null), [carta('1', 'Uno')], (l) => [carta('2', 'Dos'), ...l]);
   assert.deepEqual(r.propias.map((c) => c.nombre), ['Dos', 'Uno']);
   assert.equal(r.falla, true);
+});
+
+test('las propias guardadas con tres prohibidas conservan la primera', () => {
+  const [c] = leerPropias([{ id: 'a', nombre: 'Tío', categoria: 'nuestras', prohibidas: ['asado', 'River', 'bigote'] }]);
+  assert.deepEqual(c, { id: 'a', nombre: 'Tío', categoria: 'nuestras', prohibida: 'asado' });
 });
