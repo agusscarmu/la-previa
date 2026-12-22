@@ -1,0 +1,171 @@
+/* Cada equipo define su color y el de la letra que va encima. */
+.color-rojo { --equipo: var(--rojo); --sobre: #fff; }
+.color-azul { --equipo: var(--azul); --sobre: #fff; }
+.color-verde { --equipo: var(--verde); --sobre: #fff; }
+.color-amarillo { --equipo: var(--amarillo); --sobre: var(--tinta); }
+
+.fondo-equipo { min-height: 100vh; min-height: 100dvh; background: var(--equipo); color: var(--sobre); }
+.fondo-equipo :focus-visible { outline-color: var(--sobre); }
+
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.etiqueta { font-weight: 600; }
+.medio { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px 0; }
+.pie { margin-top: auto; padding-top: 24px; }
+.pie > p { margin-bottom: 12px; }
+/* El botón principal queda a la vista aunque la lista sea larga. */
+.inicio .pie, .fondo-equipo .pie {
+  position: sticky;
+  bottom: 0;
+  margin: auto -16px calc(-16px - env(safe-area-inset-bottom));
+  padding: 24px 16px calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--equipo, var(--noche)) 24px);
+}
+.pila { display: grid; gap: 12px; }
+.centrada { justify-content: center; gap: 16px; }
+.volver { display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; font-weight: 600; text-underline-offset: 4px; }
+.columna > .titulo + p { margin-top: 10px; }
+.subtitulo { font: 800 24px/1.1 var(--titulo); }
+
+/* Inicio */
+.inicio { gap: 26px; }
+.marca { font-size: calc(18 * var(--u)); margin: 4px 0 12px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.elegir > legend { padding: 0; margin-bottom: 10px; font: 800 20px/1 var(--titulo); }
+.segmentos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: var(--radio); background: var(--noche-2); }
+.segmento { position: relative; }
+.segmento input, .categoria input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segmento span { display: grid; place-items: center; min-height: 48px; padding: 4px; border-radius: 12px; font-weight: 700; text-align: center; line-height: 1.15; }
+.segmento input:checked + span { background: var(--papel); color: var(--tinta); }
+.segmento input:focus-visible + span, .categoria input:focus-visible + span { outline: 3px solid var(--papel); outline-offset: 3px; }
+
+.equipos { display: grid; gap: 8px; }
+.equipo { display: flex; align-items: center; border-radius: 14px; background: var(--equipo); color: var(--sobre); }
+.equipo input { flex: 1; min-width: 0; min-height: 54px; padding: 0 16px; border: 0; border-radius: 14px; background: none; font: 800 22px/1 var(--titulo); }
+.equipo input::placeholder { color: inherit; opacity: 1; }
+.quitar { width: 52px; height: 52px; border: 0; background: none; font-size: 18px; cursor: pointer; }
+.equipos + .boton-texto { margin-top: 4px; padding-left: 0; }
+.enlace-cartas { display: inline-flex; align-items: center; align-self: flex-start; padding-left: 0; margin: -12px 0; }
+
+.categorias { display: flex; flex-wrap: wrap; gap: 8px; }
+.categoria { position: relative; }
+.categoria span { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 24px; box-shadow: inset 0 0 0 2px var(--noche-3); color: var(--tenue); font-weight: 600; }
+.categoria input:checked + span { background: var(--papel); box-shadow: none; color: var(--tinta); }
+.categoria input:checked + span::before { content: "✓"; }
+
+.resumen { display: grid; gap: 8px; }
+.resumen li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--equipo); color: var(--sobre); font: 800 24px/1.1 var(--titulo); overflow-wrap: anywhere; }
+
+/* Pasar el celular */
+.pasar { font-size: 21px; }
+.nombre-equipo { font: 800 calc(var(--tam) * var(--u))/0.95 var(--titulo); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.regla { font-size: 20px; line-height: 1.35; text-wrap: pretty; }
+.control { padding-top: 14px; border-top: 2px solid; font-size: 16px; }
+.quedan { margin: 12px 0; text-align: center; font-weight: 600; }
+
+.cuenta { align-items: center; justify-content: center; }
+.cuenta .etiqueta { font: 800 32px/1 var(--titulo); }
+.cuenta-numero { font: 800 calc(64 * var(--u))/1 var(--titulo); animation: aparecer 0.25s ease-out; }
+
+/* Turno */
+.jugada { height: 100vh; height: 100dvh; min-height: 0; gap: 12px; user-select: none; -webkit-user-select: none; }
+.redondo { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / 0.22); cursor: pointer; }
+.reloj { min-width: 64px; text-align: right; font: 800 52px/1 var(--titulo); }
+.reloj-apurado { animation: latir 1s ease-in-out infinite; }
+.tiempo { flex: none; height: 8px; border-radius: 4px; background: rgb(0 0 0 / 0.22); overflow: hidden; }
+.tiempo div { height: 100%; background: var(--sobre); transform-origin: left; transition: transform 0.1s linear; }
+
+/* La carta es un globo de diálogo: lo que hay que soplar. */
+.carta {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 24px;
+  background: var(--papel);
+  color: var(--tinta);
+  animation: aparecer 0.16s ease-out;
+}
+.carta::after { content: ""; position: absolute; right: 40px; bottom: -19px; width: 34px; height: 20px; background: var(--papel); clip-path: polygon(0 0, 100% 0, 78% 100%); }
+.carta-categoria, .carta-regla { font-size: 15px; font-weight: 600; opacity: 0.75; }
+.carta-nombre { font: 800 calc(var(--tam) * var(--u))/1 var(--titulo); letter-spacing: -0.01em; overflow-wrap: anywhere; text-wrap: balance; }
+.prohibidas { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.prohibidas li { font: 700 25px/1.2 var(--titulo); }
+.prohibidas li::before { content: "✕"; margin-right: 6px; color: var(--rojo); font: 700 18px/1 var(--texto); }
+
+.acciones { flex: none; display: grid; grid-template-columns: 2fr 3fr; gap: 18px 12px; }
+.boton-falta { background: rgb(0 0 0 / 0.22); color: inherit; }
+.boton-adivino { grid-column: 1 / -1; min-height: 92px; background: var(--tinta); color: var(--papel); font-size: 34px; }
+
+/* Celulares chicos: la carta necesita el alto más que los botones. */
+@media (max-height: 640px) {
+  .jugada { gap: 10px; }
+  .carta { padding: 14px 18px; gap: 6px; }
+  .carta-categoria { font-size: 13px; }
+  .prohibidas { gap: 0 16px; }
+  .prohibidas li { font-size: 21px; }
+  .boton-adivino { min-height: 76px; font-size: 30px; }
+}
+
+@media (max-height: 520px) {
+  .carta { --u: min(0.8vw, 3.8px); }
+  .prohibidas li { font-size: 18px; }
+  .acciones { gap: 12px; }
+  .acciones .boton { min-height: 48px; }
+  .acciones .boton-adivino { min-height: 60px; }
+}
+
+/* Acostado no entra la carta. iPhone no permite fijar la orientación. */
+.girar { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .jugada > * { display: none; }
+  .jugada > .girar { display: block; margin: auto; }
+}
+
+/* Fin del turno */
+.cartel { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--sobre); color: var(--equipo); }
+.color-amarillo.cartel { background: var(--tinta); }
+.cartel p { font: 800 calc(20 * var(--u))/0.95 var(--titulo); text-align: center; animation: aparecer 0.25s ease-out; }
+
+.revision { display: grid; gap: 8px; margin: 18px 0; }
+.renglon { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0; border-radius: 14px; background: rgb(0 0 0 / 0.22); text-align: left; cursor: pointer; }
+.renglon-si { background: var(--papel); color: var(--tinta); }
+.renglon-marca { font-size: 20px; font-weight: 700; }
+.renglon-nombre { font: 800 21px/1.1 var(--titulo); overflow-wrap: anywhere; }
+.renglon-detalle { font-size: 14px; }
+.suma { font-size: 20px; }
+.suma strong { font: 800 32px/1 var(--titulo); }
+
+/* Puntajes */
+.tabla { width: 100%; margin: 24px 0; border-collapse: separate; border-spacing: 0 8px; }
+.tabla thead th { padding: 0 8px; color: var(--tenue); font-size: 14px; font-weight: 600; text-align: right; }
+.tabla thead th:first-child { padding-left: 14px; text-align: left; }
+.tabla abbr { text-decoration: none; }
+.tabla tbody th, .tabla tbody td { height: 58px; padding: 6px 8px; background: var(--equipo); color: var(--sobre); text-align: right; }
+.tabla tbody th { padding-left: 14px; border-radius: 14px 0 0 14px; font: 800 22px/1.05 var(--titulo); text-align: left; overflow-wrap: anywhere; }
+.tabla tbody td:last-child { padding-right: 14px; border-radius: 0 14px 14px 0; }
+.tabla-total { font: 800 32px/1 var(--titulo); }
+.proxima { display: grid; gap: 8px; padding: 20px 0; }
+
+.podio { margin: 0 0 8px; padding: 28px 20px; border-radius: 24px; background: var(--equipo); color: var(--sobre); }
+.podio .titulo { font-size: calc(13 * var(--u)); overflow-wrap: anywhere; }
+.cartel-empate { --equipo: var(--papel); --sobre: var(--tinta); }
+
+/* Cartas propias */
+.formulario, .formulario fieldset, .formulario label, .compartir, .pegar { display: grid; gap: 10px; }
+.formulario { margin: 24px 0; }
+.formulario legend { padding: 0; margin-bottom: 10px; }
+.formulario input, .pegar textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid var(--noche-3); border-radius: 12px; background: var(--noche-2); }
+.pegar textarea { resize: vertical; }
+.formulario input::placeholder, .pegar textarea::placeholder { color: var(--tenue); }
+.lista-propias { margin: 8px 0 32px; }
+.lista-propias li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--noche-3); }
+.propia { flex: 1; min-width: 0; min-height: 60px; display: grid; align-content: center; padding: 8px 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.compartir { gap: 14px; margin-top: 8px; }
+
+@keyframes aparecer { from { transform: scale(0.94); opacity: 0.4; } }
+@keyframes latir { 50% { transform: scale(1.12); } }

@@ -1,0 +1,9 @@
+{
+  "name": "la-previa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "version": "node herramientas/version.mjs"
+  }
+}
